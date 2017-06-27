@@ -1,4 +1,3 @@
-# ConfEager
 ConfEager is a configuration library for Java, designed to be as simple and lightweight as possible, to allow easy integration, and to maximize dynamic capabilities.
 
 ConfEager data is eagerly loaded, hence it's name, making your configuration super fast and up-to-date at runtime, since everything is loaded on startup, and is stored in memory.
