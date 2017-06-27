@@ -1,5 +1,5 @@
 # ConfEager
-ConfEager is a configuration library for Java, designed to be as simple and lightweight as possible, to allow easy integration, and to maximaze dynamic capabilities.
+ConfEager is a configuration library for Java, designed to be as simple and lightweight as possible, to allow easy integration, and to maximize dynamic capabilities.
 
 ConfEager data is eagerly loaded, hence it's name, making your configuration super fast and up-to-date at runtime, since everything is loaded on startup, and is stored in memory.
 
@@ -31,7 +31,7 @@ Now in order to load them from the process System Properties, to that end, we us
 LocalConfiguration localConfiguration = ConfEagerSourceSystemProperties.INSTANCE.bind(LocalConfiguration.class);
 ```
 
-This will look for properties named `enableLogs` and `logDirectory` in the System Properties, if one of them is not found, it will throw a `ConfEagerPropertiesMissingException`. Then it maps the extracted values into types `boolean` and `String`, if one of them fails to parse due to illegal value, it will throw a `ConfEagerIllegalPropertyValueException`. Then it binds the `localConfiguration` instance to the source (in this case - `ConfEagerSourceSystemProperties` instance). This means that if the source changes, the in-memory values of `localConfiguration` properties gets immidietely updated.
+This will look for properties named `enableLogs` and `logDirectory` in the System Properties, if one of them is not found, it will throw a `ConfEagerPropertiesMissingException`. Then it maps the extracted values into types `boolean` and `String`, if one of them fails to parse due to illegal value, it will throw a `ConfEagerIllegalPropertyValueException`. Then it binds the `localConfiguration` instance to the source (in this case - `ConfEagerSourceSystemProperties` instance). This means that if the source changes, the in-memory values of `localConfiguration` properties gets immediately updated.
 
 Then in order to read the configuration:
 
@@ -97,15 +97,15 @@ LocalConfiguration localConfiguration = source.bind(LocalConfiguration.class);
 Few notes before moving on:
 - The same way, we may use any other source, such as Consul KV, ZooKeeper, or any other local or remote source we like.
 - This is just an example implementation, it may be implemented using an async client, it may move the initialization phase from the constructor to an init method, or it may have any other form, as long as we fully initialize it before calling `bind` method.
-- Note that the url, username and password needed to connect, may be taken from some local configuration source, e.g. system properties, local configuration file, etc. We just need to define another configuration class with some local configuration source, initialize it, and then use the resulted configuration to connect to the remove configuration source. This actually is considered a good practice, in which we seperate our local configuration (i.e. paths on current machine, machine identity, etc...) from cluster configuration (i.e. business logic parameters, or other configuration that relates to other nodes in the cluster).
+- Note that the url, username and password needed to connect, may be taken from some local configuration source, e.g. system properties, local configuration file, etc. We just need to define another configuration class with some local configuration source, initialize it, and then use the resulted configuration to connect to the remove configuration source. This actually is considered a good practice, in which we separate our local configuration (i.e. paths on current machine, machine identity, etc...) from cluster configuration (i.e. business logic parameters, or other configuration that relates to other nodes in the cluster).
 - Note that this implementation does not support updates. This means that if the data changes on the remote SQL tables, it will not get updated. To support that we need to choose update mechanism (i.e. periodic read, pub/sub, etc...), and then notify each update by calling the inherited `notifyUpdate()` method. [More on that in ConfEagerSource section](#updating-data "More on that in ConfEagerSource section").
 
 ## In More Details
 
 ### Configuration Class
-A ConfEager configuration class is denoted by the class `ConfEager`. The porpuse of this class is to declare the properties we want to read.
+A ConfEager configuration class is denoted by the class `ConfEager`. The purpose of this class is to declare the properties we want to read.
 
-This is done by extending `ConfEager`, and adding property class fields. Prefferably, property fields should be declared `public final` so that they will be read-only, and thus no getters will be needed and no outside modification may be possible.
+This is done by extending `ConfEager`, and adding property class fields. Preferably, property fields should be declared `public final` so that they will be read-only, and thus no getters will be needed and no outside modification may be possible.
 
 ###### Field Filter
 When binding a configuration instance to a configuration source, the configuration instance is scanned for all fields which inherit `ConfEagerProperty` and are *not static* to be initialized. The not-static filter may be changed, by overriding the `defaultFieldFilter` method, which receive a field and either approve or disapprove it.
@@ -114,7 +114,7 @@ When binding a configuration instance to a configuration source, the configurati
 Additionally, all the configuration properties may receive a textual prefix to their property name. This allows for the support of environments, i.e. we can make a configuration class add `staging/` to all property names, thus controlling which environment should be loaded. This is done by overriding the `defaultEnvironment` method and returning the prefix string which by default is an empty string.
 
 ### Configuration Property
-A ConfEager configuration property is denoted by the class `ConfEagerProperty` The porpuse of this class is to declare the actual name and type of each property.
+A ConfEager configuration property is denoted by the class `ConfEagerProperty` The purpose of this class is to declare the actual name and type of each property.
 
 ###### Required vs. Optional Properties
 By default, a configuration property is required, and if missing from the source, a `ConfEagerPropertiesMissingException` will be thrown. To denote a property as optional, we need to pass a default values to it's constructor using the `defaultValue` method:
@@ -144,7 +144,7 @@ Note that the `propertyName` method is inherited from `ConfEager`.
 At this point, the source will be scanned for a property named `ENABLE_LOGS`, and it's values will be populated and bound to the `enableLogs` property field.
 
 ###### Property Types
-Property values are extracted from the source as strings. The responsibility of parsing this string to the actual property value lies uppon the `ConfEagerPropery`. For instance, if we have a `boolean` property, then valid values of the extracted string may be `"true"` and `"false"`, any other case should not be acceptable. This is done through the `ConfEagerPropery` `T map(String value)` method.
+Property values are extracted from the source as strings. The responsibility of parsing this string to the actual property value lies upon the `ConfEagerPropery`. For instance, if we have a `boolean` property, then valid values of the extracted string may be `"true"` and `"false"`, any other case should not be acceptable. This is done through the `ConfEagerPropery` `T map(String value)` method.
 This means that we can actually create a property class for any type we want. For example, easily implement a `java.net.URL` property:
 
 ```java
@@ -211,10 +211,10 @@ public class Configuration extends ConfEager {
 }
 ```
 
-Note the `false` value on the constructor call which denotes whether or not to enfore case sensetivity on the extracted value.
+Note the `false` value on the constructor call which denotes whether or not to enforce case sensitivity on the extracted value.
 
 ### Configuration Source
-A ConfEager configuration source is denoted by the class `ConfEagerSource`. The porpuse of this class is to connect to a data source and to populate the data into the configuration class properties.
+A ConfEager configuration source is denoted by the class `ConfEagerSource`. The purpose of this class is to connect to a data source and to populate the data into the configuration class properties.
 
 To implement a custom configuration source, one must implement a single method `String getValueOrNull(String propertyName)`:
 
@@ -229,12 +229,12 @@ public class ConfEagerCustomSource extends ConfEagerSource {
 }
 ```
 
-This is a dummy source which return the value `"value"` for every property name. This way, it's very simple to connect to any local or remove data source and reteieve all it's values. Then, when `getValueOrNull` is called, return the matching value, or `null` if no value is found.
+This is a dummy source which return the value `"value"` for every property name. This way, it's very simple to connect to any local or remove data source and retrieve all it's values. Then, when `getValueOrNull` is called, return the matching value, or `null` if no value is found.
 A MySQL source implementation example [can be found above](#customization "can be found above").
 
 ###### Updating Data
-Configuration sources support live updating of data, and this is up for the implementor to manage.
-Uppon the updating of data, the inherited `notifyUpdate()` method must be called in order to propegate the updates to all bound configuration instances.
+Configuration sources support live updating of data, and this is up for the implementer to manage.
+Upon the updating of data, the inherited `notifyUpdate()` method must be called in order to propagate the updates to all bound configuration instances.
 
 For example, if we want to use a pub/sub client which provides a `registerForUpdates()` method, we can do:
 
