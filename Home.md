@@ -99,7 +99,7 @@ Few notes before moving on:
 - Note that the url, username and password needed to connect, may be taken from some local configuration source, e.g. system properties, local configuration file, etc. We just need to define another configuration class with some local configuration source, initialize it, and then use the resulted configuration to connect to the remove configuration source. This actually is considered a good practice, in which we separate our local configuration (i.e. paths on current machine, machine identity, etc...) from cluster configuration (i.e. business logic parameters, or other configuration that relates to other nodes in the cluster).
 - Note that this implementation does not support updates. This means that if the data changes on the remote SQL tables, it will not get updated. To support that we need to choose update mechanism (i.e. periodic read, pub/sub, etc...), and then notify each update by calling the inherited `notifyUpdate()` method. [More on that in ConfEagerSource section](#updating-data "More on that in ConfEagerSource section").
 
-## In More Details
+## In More Detail
 
 ### Configuration Class
 A ConfEager configuration class is denoted by the class `ConfEager`. The purpose of this class is to declare the properties we want to read.
